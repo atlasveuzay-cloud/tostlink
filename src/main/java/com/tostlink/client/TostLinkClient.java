@@ -19,7 +19,7 @@ public class TostLinkClient implements ClientModInitializer {
         KeyMappingHelper.registerKeyMapping(
             new KeyMapping(
                 "key.tostlink.open_menu",
-                InputConstants.Type.KEYBOARD,
+                InputConstants.Type.KEYSYM,
                 InputConstants.KEY_B,
                 CATEGORY
             )
@@ -29,7 +29,9 @@ public class TostLinkClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU.consumeClick()) {
-                client.setScreenAndShow(new TostLinkScreen());
+                if (client.player != null) {
+                    client.setScreen(new TostLinkScreen());
+                }
             }
         });
     }
