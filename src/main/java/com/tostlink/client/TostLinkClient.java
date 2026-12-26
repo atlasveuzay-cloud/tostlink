@@ -29,9 +29,7 @@ public class TostLinkClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU.consumeClick()) {
-                if (client.player != null) {
-                    client.setScreen(new TostLinkScreen());
-                }
+                client.setScreenAndShow(new TostLinkScreen());
             }
         });
     }
