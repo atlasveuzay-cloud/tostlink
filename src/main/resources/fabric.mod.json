@@ -1,0 +1,20 @@
+
+{
+  "schemaVersion": 1,
+  "id": "tostlink",
+  "version": "${version}",
+  "name": "TostLink",
+  "description": "TostLink Minecraft bağlantı menüsü.",
+  "authors": ["TostLink"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.tostlink.client.TostLinkClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25"
+  }
+}
