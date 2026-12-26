@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public class TostLinkClient implements ClientModInitializer {
 
@@ -22,7 +21,7 @@ public class TostLinkClient implements ClientModInitializer {
             new KeyMapping(
                 "key.tostlink.open_menu",
                 InputConstants.Type.KEYBOARD,
-                GLFW.GLFW_KEY_B,
+                InputConstants.KEY_B,
                 CATEGORY
             )
         );
@@ -31,7 +30,7 @@ public class TostLinkClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU.consumeClick()) {
-                client.setScreen(new TostLinkScreen());
+                client.setScreenAndShow(new TostLinkScreen());
             }
         });
     }
